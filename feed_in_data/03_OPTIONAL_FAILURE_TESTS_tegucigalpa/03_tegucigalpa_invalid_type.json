@@ -1,0 +1,16 @@
+[
+  {
+    "record_id": "SAMPLE-854",
+    "location_name": "Tegucigalpa — Miraflores Norte — Fictional Invalid Test Block A",
+    "municipality": "Distrito Central",
+    "province": "Francisco Morazán",
+    "neighbourhood": "Miraflores Norte",
+    "advisory_status": "Active",
+    "advisory_type": "SafeToDrink",
+    "date_issued": "2026-11-23",
+    "date_last_updated": "2026-11-26",
+    "source_agency": "Fictional Tegucigalpa Distribution Desk",
+    "notes": "FICTIONAL DEMO ONLY / SOLO DEMOSTRACIÓN FICTICIA — NOT A REAL WATER ADVISORY. Intentionally unsupported type for rejection.",
+    "is_sample": "Sample"
+  }
+]
