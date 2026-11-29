@@ -1,68 +1,79 @@
-HYDROLOO — FICTIONAL ADVISORY TEST PACK
-All records and sources are fictional. Real municipality names are for geographic grouping only.
-Do not use these files as public health advice or real water advisories.
+HYDROLOO — WATERLOO, ONTARIO FICTIONAL TEST DATA
+================================================
+Every record is fictional, including all dates, events, agency names and notice statuses.
+Real neighbourhood names provide geographic context only. Fictional block labels do
+not correspond to real water distribution zones or addresses. These are deliberately
+varied software test scenarios, not representative incidence rates or actual advisories.
 
 QUICK START
 1. Extract this ZIP.
-2. Open https://hydroloo.pages.dev/app/advisories (or http://localhost:4179/app/advisories).
-3. Open 01_READY_TO_IMPORT and pick ONE JSON or CSV file, preferably 01_balanced_baseline.json.
-4. Click Upload JSON or CSV, select the file, review the preview, tick the confirmation box, and click Confirm import.
-5. Scroll to Analysis results; click a record ID to inspect its flags and follow-up recommendations.
-6. To test CSV with fresh records, choose a DIFFERENT scenario from the one uploaded as JSON.
-7. To test re-import detection, upload the matching CSV after its JSON; 0 new is expected.
+2. Open https://hydroloo.pages.dev/app/advisories.
+3. Upload ONE file from 01_READY_TO_IMPORT (JSON or CSV). Start with 01_waterloo_balanced_baseline.json.
+4. Review the preview, check the confirmation box and confirm import.
+5. Inspect Analysis Results, Advisory Types, and the advisory table; click a record ID for details.
+6. To test the CSV format with new rows, choose a different scenario. Matching CSV/JSON pairs
+   contain identical records, so reimporting the other format should yield zero new records.
+7. For a clean comparison, filter to Waterloo if available, or use an isolated demo workspace.
+   Dashboard totals can include existing records; do not delete other users' records.
 
-Each JSON/CSV pair represents identical normalized records. The dashboard is cumulative and may include other visitors’ fictional records.
-The expected counts below are for each dataset alone, not the full shared workspace. Dates use 2026-11-29 and the default 30-day review threshold; results can change as the date advances.
-All valid sets have distinct IDs and locality/type/issue-date combinations, checked against the original six sample records and one another.
+WHAT EACH SCENARIO SHOWS
+01 — Balanced: most notices have a recorded clear status; some active or unknown.
+02 — Localized main repair: simulated pressure-loss/repair cluster; compare neighbourhood and type.
+03 — Missing information: blank sources, dates and unknown types/statuses.
+04 — Historical archive: stale active AND clear records, not current conditions.
+05 — Community action: specific reasons a fictional resident might request clarification.
+06 — Threshold boundaries: 0, 7, 14, 29, 30, 31, 60, and 90 days since update.
+07 — Conflicting details: active with type None, an intentional information inconsistency.
+08 — Format compatibility: mixed capitalization/separators and quoted/multiline CSV notes.
+09 — Citywide bulk: 36 fictional entries distributed over real neighbourhood names.
 
-RECOMMENDED DEMO SEQUENCE
-Start with 01, then 03 (stale records), 04 (missing information), 06 (contradictions), and 10 (community action). Use 11 to exercise charts at scale.
-For a community participation test, open a record from 10_community_action_cases and submit the suggested fictional request. In Community Action Centre, enable Simulated operator mode and record a response using the available workflow. The request is created separately; uploading data alone does not create requests or send anything to actual authorities.
+EXPECTED RESULTS — EACH DATASET ALONE
+Reference date: 2026-11-29; default freshness threshold: 30 days (strictly greater than).
+Counts can change with the current date/threshold. Flags can overlap.
 
-EXPECTED RESULTS BY SCENARIO (AS OF 2026-11-29; 30 DAYS)
-The fields below use the actual project analysis function. Each file pair was run through its actual TypeScript/Zod validator.
+Dataset                       | Rows | Active | Clear | Unknown | Outdated | No source | No update | Missing details | Conflict | Follow-up
+-------------------------------------------------------------------------------------------------------------------------------------------
+01_waterloo_balanced_baseline | 10   | 3      | 6     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+02_localized_main_repair      | 8    | 3      | 4     | 1       | 0        | 0         | 1         | 1               | 0        | 4        
+03_missing_and_unknown        | 8    | 2      | 3     | 3       | 1        | 4         | 2         | 4               | 0        | 7        
+04_historical_archive         | 8    | 2      | 5     | 1       | 7        | 1         | 0         | 1               | 0        | 7        
+05_community_action_cases     | 8    | 4      | 2     | 2       | 1        | 1         | 1         | 2               | 0        | 7        
+06_freshness_thresholds       | 8    | 0      | 8     | 0       | 3        | 0         | 0         | 0               | 0        | 3        
+07_conflicting_record_details | 6    | 4      | 1     | 1       | 1        | 1         | 0         | 1               | 2        | 5        
+08_format_compatibility       | 6    | 3      | 2     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+09_waterloo_citywide_bulk_36  | 36   | 6      | 26    | 4       | 7        | 5         | 3         | 4               | 0        | 17       
+ALL NINE                      | 98   | 27     | 57    | 14      | 20       | 14        | 7         | 15              | 2        | 58       
 
-File | Rows | Active | Clear | Unknown | Outdated | Missing source | Missing update | Missing details | Conflicting type | Follow-up
-------------------------------------------------------------------------------------------------------------------------
-01_balanced_baseline | 8 | 3 | 3 | 2 | 0 | 1 | 1 | 2 | 0 | 5
-02_recent_active_cluster | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8
-03_outdated_archive | 8 | 4 | 3 | 1 | 7 | 1 | 0 | 1 | 0 | 7
-04_missing_information | 8 | 3 | 2 | 3 | 1 | 5 | 3 | 4 | 0 | 7
-05_threshold_boundaries | 8 | 0 | 8 | 0 | 3 | 0 | 0 | 0 | 0 | 3
-06_record_conflicts | 6 | 4 | 1 | 1 | 1 | 1 | 0 | 1 | 2 | 5
-07_clear_status_comparison | 8 | 0 | 8 | 0 | 2 | 1 | 1 | 0 | 0 | 4
-08_multi_municipality | 18 | 6 | 6 | 6 | 6 | 6 | 0 | 6 | 0 | 12
-09_format_compatibility | 6 | 3 | 2 | 1 | 0 | 1 | 0 | 1 | 0 | 4
-10_community_action_cases | 6 | 4 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 6
-11_regional_bulk_60 | 60 | 31 | 20 | 9 | 16 | 9 | 2 | 9 | 0 | 48
-ALL 11 VALID SETS | 144 | 66 | 54 | 24 | 38 | 26 | 8 | 25 | 3 | 109
-PLUS ORIGINAL SIX | 150 | 69 | 56 | 25 | 39 | 27 | 9 | 26 | 3 | 113
+TRY THIS FOR SDG 6.b
+Import 05_community_action_cases.json. Open SAMPLE-536 (MacGregor Albert):
+unknown status/type and missing source. Submit a fictional source-verification or
+clarification request. Open Community Action Centre, record a simulated operator
+response and retrieve the saved result. Alternatively, open SAMPLE-538 (Mary Allen)
+to request an update on stale information, or SAMPLE-542 (Westvale) to inspect the
+rare hypothetical Do Not Use scenario and request confirmation of its scope.
+Uploading records does NOT create community requests or notify real authorities.
+These workflows demonstrate participation, not official indicator 6.b.1 attainment.
 
-SCENARIO DETAILS
-01_balanced_baseline: Balanced statuses and advisory categories; fresh information with two deliberately incomplete records. IDs SAMPLE-201 through SAMPLE-208.
-02_recent_active_cluster: Concentrated recent active advisory records; compare types and follow-up workload. IDs SAMPLE-209 through SAMPLE-216.
-03_outdated_archive: Old advisory records including recorded clear statuses; test threshold sensitivity. IDs SAMPLE-217 through SAMPLE-224.
-04_missing_information: Missing dates, source, status and location details; multiple simultaneous flags. IDs SAMPLE-225 through SAMPLE-232.
-05_threshold_boundaries: Exact boundary tests at 1, 7, 29, 30, 31, 60 and 90 days; older means strictly greater than threshold. IDs SAMPLE-233 through SAMPLE-240.
-06_record_conflicts: Deliberate semantic contradictions that pass validation but should trigger conflicting_type flags. IDs SAMPLE-241 through SAMPLE-246.
-07_clear_status_comparison: Mostly clear records; demonstrates that some still need review due to age or attribution. IDs SAMPLE-247 through SAMPLE-254.
-08_multi_municipality: Geographic aggregation across six Ontario municipalities and repeated neighbourhood labels within each municipality. IDs SAMPLE-255 through SAMPLE-272.
-09_format_compatibility: Case, whitespace, hyphens, underscores, quoted commas and multiline notes; tests normalization and CSV escaping. IDs SAMPLE-273 through SAMPLE-278.
-10_community_action_cases: Specific, non-personal community follow-up scenarios for request submission and simulated responses. IDs SAMPLE-279 through SAMPLE-284.
-11_regional_bulk_60: 60 records across six municipalities; exercise charts, filtering, scrolling and multi-flag analytics. IDs SAMPLE-285 through SAMPLE-344.
+OPTIONAL TESTS
+02_OPTIONAL_DUPLICATE_TEST: 4 valid rows, 3 new, 1 exact repeat, 2 potential duplicates
+when imported for the first time; retained records share an ID or location/type/date.
+03_OPTIONAL_FAILURE_TESTS: each of the three files is intentionally invalid and should
+be rejected. Do not bypass validation.
 
-OPTIONAL DUPLICATE TEST (02_DUPLICATE_TESTS)
-On first use, expect 4 valid rows, 3 new rows, 1 exact repeat skipped and 2 potential duplicate IDs retained as distinct records. If already imported, all four may be skipped.
+LOCAL CONTEXT (REAL BACKGROUND, NOT SOURCES FOR FICTIONAL ADVISORIES)
+- Region of Waterloo drinking water supply: municipal sources include groundwater
+  and the Grand River. https://www.regionofwaterloo.ca/programs-and-services/water-and-wastewater/drinking-water-supply/
+- City of Waterloo water issue reporting: residents can report water concerns and
+  check official notices. https://www.waterloo.ca/water-utilities/water-quality/check-an-issue-with-your-water/
+- City of Waterloo neighbourhoods: real local neighbourhood/association names.
+  https://www.waterloo.ca/community-support/neighbourhoods/connect-with-your-neighbourhood/find-your-neighbourhood/
+- Groundwater hardness, service disruptions and water capacity are not themselves
+  proof of unsafe water. The rare hypothetical do-not-drink/do-not-use entries are
+  deliberately included to test the software, not because they occurred in Waterloo.
 
-OPTIONAL FAILURE TESTS (03_VALIDATION_FAILURES)
-These files are deliberately invalid. Each must be rejected; do not try to bypass the errors.
-01_invalid_status: Record 1, advisory_status: Invalid option: expected one of "active"|"clear"|"unknown"
-02_invalid_calendar_date: Record 1, date_last_updated: Expected a real YYYY-MM-DD date
-03_future_date: Record 1: dates cannot be in the future
-04_reversed_dates: Record 1, date_last_updated: Update date precedes issue date
-05_invalid_sample_marker: Record 1, is_sample: Invalid input: expected boolean, received string
-06_missing_record_id: Record 1, record_id: Too small: expected string to have >=1 characters
-07_invalid_advisory_type: Record 1, advisory_type: Invalid option: expected one of "boil_water"|"do_not_drink"|"do_not_use"|"none"|"other"|"unknown"
-
-VERIFICATION AND LIMITS
-Validation and expected analytics were run using src/lib/advisories.ts and Zod from New_HydroLoo(3).zip. Both formats produced identical normalized results for all 19 file pairs. No uploads or live database writes were performed. The hosted database must have the latest migrations, including support for advisory type none. The live shared workspace can contain existing records; your totals may differ.
+VERIFICATION
+All 13 JSON/CSV pairs were tested with the actual validateDataset function and Zod
+from New_HydroLoo(6).zip, producing identical results between formats. Expected
+analytics were calculated with analyzeAdvisories. The duplicateReview function
+confirmed no collisions with valid records in the supplied feed_in_data.zip or
+among the nine new valid datasets. No live database writes were performed.
