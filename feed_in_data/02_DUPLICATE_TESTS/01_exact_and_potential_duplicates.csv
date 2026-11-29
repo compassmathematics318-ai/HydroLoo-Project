@@ -1,5 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-345,Demo Duplicate Lab,Barrie,Ontario,Demo Duplicate Lab,Active,Boil Water,2026-11-19,2026-11-22,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Original fictional record.,Sample
-SAMPLE-345,Demo Duplicate Lab,Barrie,Ontario,Demo Duplicate Lab,Active,Boil Water,2026-11-19,2026-11-22,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Original fictional record.,Sample
-SAMPLE-345,Demo Duplicate Lab,Barrie,Ontario,Demo Duplicate Lab,Active,Boil Water,2026-11-19,2026-11-22,Fictional Barrie Water Information Desk,"FICTIONAL DEMO ONLY. Same ID, revised explanatory note.",Sample
-SAMPLE-899,Demo Duplicate Lab,Barrie,Ontario,Demo Duplicate Lab,Active,Boil Water,2026-11-19,2026-11-22,Fictional Barrie Water Information Desk,"FICTIONAL DEMO ONLY. Different ID, same locality/type/issue date.",Sample

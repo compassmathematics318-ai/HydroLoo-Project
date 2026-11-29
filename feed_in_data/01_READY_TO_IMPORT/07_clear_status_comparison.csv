@@ -1,9 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-247,Demo Meadow Sector 01,London,Ontario,Demo Meadow Sector 01,Clear,None,2026-11-25,2026-11-28,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Recent recorded closure.,Sample
-SAMPLE-248,Demo Meadow Sector 02,London,Ontario,Demo Meadow Sector 02,Clear,None,2026-11-23,2026-11-26,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Recent recorded closure.,Sample
-SAMPLE-249,Demo Meadow Sector 03,London,Ontario,Demo Meadow Sector 03,Clear,None,2026-11-17,2026-11-20,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Recent recorded closure.,Sample
-SAMPLE-250,Demo Meadow Sector 04,London,Ontario,Demo Meadow Sector 04,Clear,None,2026-10-27,2026-10-30,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Exactly at threshold.,Sample
-SAMPLE-251,Demo Meadow Sector 05,London,Ontario,Demo Meadow Sector 05,Clear,None,2026-10-26,2026-10-29,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Stale closure.,Sample
-SAMPLE-252,Demo Meadow Sector 06,London,Ontario,Demo Meadow Sector 06,Clear,None,2026-09-22,2026-09-25,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Old recorded closure.,Sample
-SAMPLE-253,Demo Meadow Sector 07,London,Ontario,Demo Meadow Sector 07,Clear,None,2026-11-22,2026-11-25,,FICTIONAL DEMO ONLY. Missing source.,Sample
-SAMPLE-254,Demo Meadow Sector 08,London,Ontario,Demo Meadow Sector 08,Clear,None,2026-11-19,,Fictional London Water Information Desk,FICTIONAL DEMO ONLY. Missing update date.,Sample

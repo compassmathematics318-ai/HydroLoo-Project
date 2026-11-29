@@ -1,2 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-346,Demo Validation Lab,Barrie,Ontario,Demo Validation Lab,Active,Boil Water,2026-02-20,2026-02-30,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Intentionally invalid test; do not import.,Sample

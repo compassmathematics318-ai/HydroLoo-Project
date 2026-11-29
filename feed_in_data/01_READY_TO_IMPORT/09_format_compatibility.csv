@@ -1,8 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-273,Demo Canal Sector 01,Ottawa,Ontario,Demo Canal Sector 01, ACTIVE ,Boil-Water,2026-11-24,2026-11-27,Fictional Ottawa Water Information Desk,"FICTIONAL DEMO ONLY. A resident wrote, ""Please clarify the date.""",Sample
-SAMPLE-274,Demo Canal Sector 02,Ottawa,Ontario,Demo Canal Sector 02,cLeAr,none,2026-11-21,2026-11-24,Fictional Ottawa Water Information Desk,"FICTIONAL DEMO ONLY. Two lines for CSV parsing.
-Second line: fictional follow-up.", sample 
-SAMPLE-275,Demo Canal Sector 03,Ottawa,Ontario,Demo Canal Sector 03,unknown,,2026-11-18,2026-11-21,,"FICTIONAL DEMO ONLY. Missing source, type not specified.",TRUE
-SAMPLE-276,Demo Canal Sector 04,Ottawa,Ontario,Demo Canal Sector 04,active,DO_NOT_DRINK,2026-11-23,2026-11-26,Fictional Ottawa Water Information Desk,FICTIONAL DEMO ONLY. Mixed separators are normalized.,true
-SAMPLE-277,Demo Canal Sector 05,Ottawa,Ontario,Demo Canal Sector 05,Active,do-not-use,2026-11-14,2026-11-17,Fictional Ottawa Water Information Desk,"FICTIONAL DEMO ONLY. Quoted note: ""Review requested"", not verified.",SAMPLE
-SAMPLE-278,Demo Canal Sector 06,Ottawa,Ontario,Demo Canal Sector 06,Clear,NONE,2026-11-24,2026-11-27,Fictional Ottawa Water Information Desk,FICTIONAL DEMO ONLY. Case-insensitive type.,True

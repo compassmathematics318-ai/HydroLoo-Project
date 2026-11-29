@@ -1,9 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-225,Demo Willow Sector 01,Guelph,Ontario,Demo Willow Sector 01,Unknown,,2026-11-09,,,"FICTIONAL DEMO ONLY. No status, type, last update or source.",Sample
-SAMPLE-226,Demo Willow Sector 02,Guelph,Ontario,Demo Willow Sector 02,Active,Boil Water,2026-11-24,,Fictional Guelph Water Information Desk,FICTIONAL DEMO ONLY. Update date unavailable.,Sample
-SAMPLE-227,Demo Willow Sector 03,Guelph,Ontario,Demo Willow Sector 03,Clear,None,2026-11-19,2026-11-22,,FICTIONAL DEMO ONLY. Source field omitted.,Sample
-SAMPLE-228,Demo Willow Sector 04,Guelph,Ontario,Demo Willow Sector 04,,Unknown,2026-11-21,2026-11-24,,FICTIONAL DEMO ONLY. No recorded status or usable type.,Sample
-SAMPLE-229,Demo Willow Sector 05,Guelph,Ontario,Demo Willow Sector 05,Active,Other,2026-10-22,2026-10-25,,FICTIONAL DEMO ONLY. Stale and unattributed.,Sample
-SAMPLE-230,Demo Willow Sector 06,Guelph,Ontario,Demo Willow Sector 06,Unknown,Do Not Drink,,2026-11-25,Fictional Guelph Water Information Desk,FICTIONAL DEMO ONLY. Status unclear despite type being present.,Sample
-SAMPLE-231,Demo Willow Sector 07,Guelph,Ontario,Demo Willow Sector 07,Clear,None,2026-11-24,2026-11-27,Fictional Guelph Water Information Desk,FICTIONAL DEMO ONLY. Complete comparison record.,Sample
-SAMPLE-232,,Guelph,Ontario,,Active,,,,,"FICTIONAL DEMO ONLY. No type, date or source recorded.",Sample

@@ -1,7 +1,0 @@
-record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-279,Demo Harbour Sector 01,Barrie,Ontario,Demo Harbour Sector 01,Active,Do Not Drink,2026-11-23,2026-11-26,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Suggested request: clarify recorded type and next update.,Sample
-SAMPLE-280,Demo Harbour Sector 02,Barrie,Ontario,Demo Harbour Sector 02,Unknown,Unknown,2026-10-16,2026-10-19,,FICTIONAL DEMO ONLY. Suggested request: verify source and current recorded status.,Sample
-SAMPLE-281,Demo Harbour Sector 03,Barrie,Ontario,Demo Harbour Sector 03,Active,Boil Water,2026-11-14,,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Suggested request: provide a dated notice.,Sample
-SAMPLE-282,Demo Harbour Sector 04,Barrie,Ontario,Demo Harbour Sector 04,Clear,None,2026-09-17,2026-09-20,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Suggested request: confirm whether the old record remains applicable.,Sample
-SAMPLE-283,Demo Harbour Sector 05,Barrie,Ontario,Demo Harbour Sector 05,Active,None,2026-11-24,2026-11-27,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Suggested request: explain the contradictory status and type.,Sample
-SAMPLE-284,Demo Harbour Sector 06,Barrie,Ontario,Demo Harbour Sector 06,Active,Other,2026-11-20,2026-11-23,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Suggested request: clarify the notice category.,Sample
