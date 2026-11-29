@@ -59,6 +59,7 @@ export async function submitRequest(
     throw new Error(
       `Request ${input.id} was already saved with different content. Track that request before starting another`,
     );
+  return check.data as CommunityRequest;
 }
 export async function deleteAdvisories(ids: string[], confirmed: boolean) {
   if (!confirmed) throw new Error('Confirm deletion before removing records.');

@@ -3,6 +3,6 @@
 3. Choose Water Advisories, click Upload JSON or CSV, and select the JSON file.
 4. Review Import preview, tick I reviewed the preview and duplicate summary, then click Confirm import; if all records are exact repeats, continue to Analysis results.
 5. View Analysis results below the import panel; click an original record ID for details.
-6. Click Submit community request, enter a fictional concern, and click Submit request.
+6. Click Submit community request to save a linked request immediately with status Submitted; click View in request list to see its entry.
 7. Open Community Action Centre and click Track request to view saved status and responses.
 8. To demonstrate a response, enable Simulated operator mode, open Track request, and click Save simulated response after entering notes and the next status.

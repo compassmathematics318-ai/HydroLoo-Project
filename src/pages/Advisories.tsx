@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useData } from '../lib/store';
 import {
   advisoryFields,
@@ -20,6 +20,7 @@ import { deleteAdvisories, downloadCSV, importAdvisories } from '../lib/communit
 import { Empty, Modal, Notice, PageHeader } from '../components/ui';
 import { Distribution, Metrics } from '../components/CommunityAnalytics';
 import AdvisoryTypeBadge from '../components/AdvisoryTypeBadge';
+import AdvisoryRequest from '../components/AdvisoryRequest';
 export default function Advisories() {
   const { data, refresh, online } = useData();
   const [params, setParams] = useSearchParams();
@@ -54,6 +55,7 @@ export default function Advisories() {
     });
   }
   const [management, setManagement] = useState(false);
+  const [requestBusy, setRequestBusy] = useState(false);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [pendingDeletion, setPendingDeletion] = useState<Advisory[] | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -593,7 +595,11 @@ export default function Advisories() {
         </Modal>
       )}
       {selected && (
-        <Modal title={`Advisory ${selected.record_id}`} onClose={() => setParams({})}>
+        <Modal
+          title={`Advisory ${selected.record_id}`}
+          onClose={() => setParams({})}
+          busy={requestBusy}
+        >
           <div className="modal-body">
             <div className="advisory-type-summary" aria-label="Recorded advisory type">
               <strong>Advisory Type</strong>
@@ -630,9 +636,7 @@ export default function Advisories() {
               ))}
             </ul>
             {!selected.deleted_at && (
-              <Link className="button primary" to={`/app/community?advisory=${selected.id}&new=1`}>
-                Submit community request
-              </Link>
+              <AdvisoryRequest key={selected.id} advisory={selected} onBusy={setRequestBusy} />
             )}
           </div>
         </Modal>

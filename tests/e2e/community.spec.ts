@@ -213,7 +213,7 @@ test('complete advisory workflow, failed-save drafts, duplicate imports, mobile 
     await expect(page.getByRole('status')).toContainText('2 records saved');
     await page.getByRole('button', { name: 'SAMPLE-003', exact: true }).click();
     await expect(page.getByRole('dialog')).toContainText('Request source verification');
-    await page.getByRole('link', { name: 'Submit community request', exact: true }).click();
+    await page.getByRole('link', { name: 'Write a custom request', exact: true }).click();
     await page
       .getByRole('combobox', { name: 'Request category', exact: true })
       .selectOption('source_verification');

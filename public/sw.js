@@ -1,5 +1,5 @@
 ﻿// Cache only connection help, never application records or offline mutations.
-const CACHE = 'hydroloo-offline-v5';
+const CACHE = 'hydroloo-offline-v6';
 const OFFLINE_KEY = '/offline-help';
 self.addEventListener('install', (event) => {
   event.waitUntil(

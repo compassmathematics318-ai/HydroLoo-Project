@@ -55,10 +55,10 @@ try {
   });
   console.log('Service worker ready:', scope);
   const worker = await (await fetch(base + '/sw.js')).text();
-  assert.ok(worker.includes('hydroloo-offline-v5'));
+  assert.ok(worker.includes('hydroloo-offline-v6'));
   const keys = await page.evaluate(() => caches.keys());
-  assert.ok(keys.includes('hydroloo-offline-v5'));
-  assert.ok(!keys.some((k) => k.startsWith('hydroloo-') && k !== 'hydroloo-offline-v5'));
+  assert.ok(keys.includes('hydroloo-offline-v6'));
+  assert.ok(!keys.some((k) => k.startsWith('hydroloo-') && k !== 'hydroloo-offline-v6'));
   console.log('PASS Latest service worker active; no old Hydroloo caches');
   await page.reload();
   await page.getByRole('heading', { name: 'Workspace overview' }).waitFor();

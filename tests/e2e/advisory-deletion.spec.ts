@@ -227,7 +227,7 @@ test('fictional advisory selection, cancel, failure, individual/bulk deletion, h
     await page.getByRole('link', { name: /View associated advisory/ }).click();
     await expect(page.getByRole('dialog')).toContainText('archived original');
     await expect(
-      page.getByRole('link', { name: 'Submit community request', exact: true }),
+      page.getByRole('button', { name: 'Submit community request', exact: true }),
     ).toHaveCount(0);
     const after = await db
       .from('water_advisories')

@@ -9,6 +9,7 @@
 } from 'react';
 import { db, loadData, tables } from './backend';
 import { DEMO_ORG, emptyData, type Data } from './domain';
+import type { CommunityRequest } from './advisories';
 type Store = {
   data: Data;
   loading: boolean;
@@ -16,6 +17,7 @@ type Store = {
   lastSync: Date | null;
   refresh: () => Promise<void>;
   online: boolean;
+  rememberRequest: (record: CommunityRequest) => void;
 };
 const Context = createContext<Store | null>(null);
 export function DataProvider({ children }: { children: ReactNode }) {
@@ -25,6 +27,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [lastSync, setLastSync] = useState<Date | null>(null),
     [online, setOnline] = useState(navigator.onLine);
   const pending = useRef<Promise<void> | null>(null);
+  // Only accept a receipt returned by submitRequest after its Supabase read-back.
+  const rememberRequest = useCallback((record: CommunityRequest) => {
+    setData((current) => ({
+      ...current,
+      community_requests: [record, ...current.community_requests.filter((r) => r.id !== record.id)],
+    }));
+  }, []);
   const refresh = useCallback(async () => {
     if (pending.current) {
       await pending.current;
@@ -89,7 +98,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
   }, [refresh]);
   return (
-    <Context.Provider value={{ data, loading, error, lastSync, refresh, online }}>
+    <Context.Provider value={{ data, loading, error, lastSync, refresh, online, rememberRequest }}>
       {children}
     </Context.Provider>
   );

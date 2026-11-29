@@ -64,7 +64,7 @@ test('original CSV and JSON import, Supabase persistence, and community response
   await page.goto(`/app/advisories?id=${saved.data.id}`);
   await expect(page.getByRole('dialog')).toContainText('Riverside');
   await expect(page.getByRole('dialog')).toContainText('Request source verification');
-  await page.getByRole('link', { name: 'Submit community request', exact: true }).click();
+  await page.getByRole('link', { name: 'Write a custom request', exact: true }).click();
   const marker = `Fictional normalization QA ${Date.now()}: please clarify this recorded source.`;
   await page
     .getByRole('combobox', { name: 'Request category', exact: true })

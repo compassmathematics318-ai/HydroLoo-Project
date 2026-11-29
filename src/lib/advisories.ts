@@ -81,6 +81,9 @@ export const advisoryTypeLabels = {
 export const advisoryTypeKey = (value: AdvisoryInput['advisory_type']) => value || 'unknown';
 export const advisoryTypeLabel = (value: AdvisoryInput['advisory_type']) =>
   advisoryTypeLabels[advisoryTypeKey(value)];
+export function advisoryRequestDescription(record: AdvisoryInput) {
+  return `Please provide current, dated advisory information and an authoritative source for record ${record.record_id} at ${(record.location_name || 'Unknown location').slice(0, 800)}${record.municipality ? `, ${record.municipality.slice(0, 400)}` : ''}. Recorded advisory type: ${advisoryTypeLabel(record.advisory_type)}. Recorded status: ${record.advisory_status || 'unknown'}. Last recorded update: ${record.date_last_updated || 'unknown'}. This is a simulated community information request; the recorded information does not establish current water safety.`;
+}
 
 // RFC-style CSV, including escaped quotes, embedded newlines and a UTF-8 BOM.
 export function parseCSV(text: string): Record<string, unknown>[] {

@@ -10,9 +10,3 @@ playwright-report/
 *.zip
 supabase/.temp/
 .wrangler/
-
-# Keep local environment variants and credentials out of source control.
-.env.*
-!.env.example
-*.pem
-*.key

@@ -37,12 +37,29 @@ export default function Community() {
     [status, setStatus] = useState(''),
     [category, setCategory] = useState('');
   const selected = data.community_requests.find((r) => r.id === params.get('id'));
-  const rows = data.community_requests.filter(
-    (r) =>
-      (!status || statusFor(r.id, data.request_updates) === status) &&
-      (!category || r.category === category) &&
-      `${r.id} ${r.description}`.toLowerCase().includes(search.toLowerCase()),
-  );
+  const [focusRequestId, setFocusRequestId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!focusRequestId || selected) return;
+    const frame = requestAnimationFrame(() => {
+      const card = document.getElementById(`request-${focusRequestId}`);
+      card?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: 'center' });
+      setFocusRequestId(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusRequestId, selected]);
+  const advisoryFor = (id: string | null) =>
+    [...data.water_advisories, ...data.archived_water_advisories].find((a) => a.id === id);
+  const rows = data.community_requests
+    .filter(
+      (r) =>
+        (!status || statusFor(r.id, data.request_updates) === status) &&
+        (!category || r.category === category) &&
+        `${r.id} ${r.description} ${advisoryFor(r.advisory_id)?.record_id || ''} ${advisoryFor(r.advisory_id)?.location_name || ''}`
+          .toLowerCase()
+          .includes(search.toLowerCase()),
+    )
+    .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id));
   return (
     <>
       <PageHeader
@@ -128,12 +145,25 @@ export default function Community() {
       ) : (
         <div className="request-list">
           {rows.map((r) => (
-            <article className="panel intelligence-panel" key={r.id}>
+            <article
+              className="panel intelligence-panel"
+              key={r.id}
+              id={`request-${r.id}`}
+              tabIndex={-1}
+            >
               <span className="demo-pill">SIMULATED REQUEST</span>
               <h3>{label(r.category)}</h3>
+              {r.advisory_id && (
+                <p>
+                  <Link to={`/app/advisories?id=${r.advisory_id}`}>
+                    Advisory: {advisoryFor(r.advisory_id)?.record_id || r.advisory_id} ·{' '}
+                    {advisoryFor(r.advisory_id)?.location_name || 'Unknown location'}
+                  </Link>
+                </p>
+              )}
               <p>{r.description}</p>
               <p>
-                <strong>{label(statusFor(r.id, data.request_updates))}</strong> ·{' '}
+                Current status: <strong>{label(statusFor(r.id, data.request_updates))}</strong> ·{' '}
                 {new Date(r.created_at).toLocaleString()}
               </p>
               <p className="record-reference">Request ID: {r.id}</p>
@@ -146,9 +176,15 @@ export default function Community() {
       )}
       {params.get('new') && (
         <RequestForm
+          key={params.get('advisory') || 'unassociated'}
           advisoryId={params.get('advisory') || ''}
           close={() => setParams({})}
-          saved={(id) => setParams({ id })}
+          saved={(id) => {
+            setSearch('');
+            setStatus('');
+            setCategory('');
+            setParams({ id, submitted: '1' });
+          }}
         />
       )}
       {selected && (
@@ -156,6 +192,22 @@ export default function Community() {
           <div className="modal-body">
             <span className="demo-pill">SIMULATED · NOT SENT TO AUTHORITIES</span>
             <p className="record-reference">Request ID: {selected.id}</p>
+            {params.get('submitted') === '1' && (
+              <p role="status">Request saved to the Community Action Centre.</p>
+            )}
+            <p className="request-current-status">
+              Current status: <strong>{label(statusFor(selected.id, data.request_updates))}</strong>
+            </p>
+            <button
+              className="button"
+              onClick={() => {
+                  setFocusRequestId(selected.id);
+                  setSearch(''); setStatus(''); setCategory('');
+                setParams({});
+              }}
+            >
+              View in request list
+            </button>
             <h3>{label(selected.category)}</h3>
             <p>{selected.description}</p>
             {selected.advisory_id && (
@@ -235,7 +287,7 @@ function RequestForm({
   close: () => void;
   saved: (id: string) => void;
 }) {
-  const { data, refresh, online } = useData();
+  const { data, refresh, online, rememberRequest } = useData();
   const key = `hydroloo-request-draft-${advisoryId}`;
   const fresh = () => ({
     id: crypto.randomUUID(),
@@ -254,12 +306,16 @@ function RequestForm({
           setBusy(true);
           setError('');
           try {
-            await submitRequest({
+            const receipt = await submitRequest({
               ...draft,
               advisory_id: draft.advisory_id || null,
               description: draft.description.trim(),
             });
             await refresh();
+            rememberRequest(receipt);
+            try {
+              sessionStorage.removeItem(key);
+            } catch {}
             const id = draft.id;
             setDraft(fresh());
             saved(id);

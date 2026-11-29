@@ -89,3 +89,12 @@ Production origin: https://hydroloo.pages.dev
 - The importer regression now queries active records, excluding preserved archived copies after legitimate deletion/reimport. No archive rows were removed to satisfy tests.
 - Fresh desktop/mobile sessions verified current built assets at `/`, `/app` and `/app/advisories`. HTTP/cache checks passed; service worker v5 activated with no old Hydroloo caches, and offline help passed.
 - No database migration or owner action required. Existing advisory_type fields and constraints already support the displayed values.
+
+## Immediate advisory request production release — 29 November 2026
+
+- Cloudflare production deployment `f72f9082-f063-46a5-8484-bb18ab2fe507`, project `hydroloo`, branch `main`, verified at https://hydroloo.pages.dev.
+- Clicking Submit community request in an active advisory now saves a simulated updated-information request immediately, using the actual advisory details and an explicit advisory_id association. A verified Supabase read-back precedes the saved confirmation. The tracking view shows the current status explicitly; new requests start Submitted. Write a custom request preserves the editable flow.
+- The Community Action Centre lists newest requests first, labels associated advisories, supports advisory-ID/location searches, and provides View in request list with focus/scroll to the saved entry. Verified receipts remain visible if a subsequent general refresh fails. Successful custom drafts are cleared; failed requests retain their ID for safe retry.
+- 66 unit tests, 44 database checks, production build and all 11 production browser tests passed. The new test submitted requests for all six original sample advisories, verified stored associations/content and no operator updates, and retrieved Submitted status after reload in a separate mobile browser context. A deliberately lost acknowledgement after a successful server insert was retried using the same UUID without a duplicate request.
+- Existing imports, type display/chart filtering, deletion/reimport, preserved histories, operator responses, synchronization and PWA regressions passed. The actual public build and service-worker v6 activation/cache revalidation were verified; offline help remains functional.
+- No new migration, credentials or owner action required. The existing community_requests and request_updates schema already represents Submitted through a saved request with no subsequent operator updates.
