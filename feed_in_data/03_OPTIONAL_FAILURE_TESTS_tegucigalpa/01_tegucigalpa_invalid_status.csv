@@ -1,0 +1,2 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-852,Tegucigalpa — Hato de Enmedio — Fictional Invalid Test Block A,Distrito Central,Francisco Morazán,Hato de Enmedio,ConfirmedSafe,None,2026-11-23,2026-11-26,Fictional Tegucigalpa Distribution Desk,FICTIONAL DEMO ONLY / SOLO DEMOSTRACIÓN FICTICIA — NOT A REAL WATER ADVISORY. Intentionally invalid status for rejection.,Sample

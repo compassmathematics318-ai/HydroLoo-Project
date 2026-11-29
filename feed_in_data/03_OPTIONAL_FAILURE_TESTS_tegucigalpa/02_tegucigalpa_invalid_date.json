@@ -1,0 +1,16 @@
+[
+  {
+    "record_id": "SAMPLE-853",
+    "location_name": "Tegucigalpa — La Leona — Fictional Invalid Test Block A",
+    "municipality": "Distrito Central",
+    "province": "Francisco Morazán",
+    "neighbourhood": "La Leona",
+    "advisory_status": "Clear",
+    "advisory_type": "None",
+    "date_issued": "2026-02-30",
+    "date_last_updated": "2026-11-26",
+    "source_agency": "Fictional Tegucigalpa Distribution Desk",
+    "notes": "FICTIONAL DEMO ONLY / SOLO DEMOSTRACIÓN FICTICIA — NOT A REAL WATER ADVISORY. Intentionally impossible date for rejection.",
+    "is_sample": "Sample"
+  }
+]

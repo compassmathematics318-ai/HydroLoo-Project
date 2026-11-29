@@ -1,0 +1,2 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-601,Eastbridge - Fictional Validation Test Block A,Waterloo,Ontario,Eastbridge,ConfirmedSafe,Boil Water,2026-11-23,2026-11-26,Fictional Waterloo Demo Distribution Desk,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Fictional negative validation test.,Sample

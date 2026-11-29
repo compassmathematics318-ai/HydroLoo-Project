@@ -1,0 +1,79 @@
+HYDROLOO — WATERLOO, ONTARIO FICTIONAL TEST DATA
+================================================
+Every record is fictional, including all dates, events, agency names and notice statuses.
+Real neighbourhood names provide geographic context only. Fictional block labels do
+not correspond to real water distribution zones or addresses. These are deliberately
+varied software test scenarios, not representative incidence rates or actual advisories.
+
+QUICK START
+1. Extract this ZIP.
+2. Open https://hydroloo.pages.dev/app/advisories.
+3. Upload ONE file from 01_READY_TO_IMPORT (JSON or CSV). Start with 01_waterloo_balanced_baseline.json.
+4. Review the preview, check the confirmation box and confirm import.
+5. Inspect Analysis Results, Advisory Types, and the advisory table; click a record ID for details.
+6. To test the CSV format with new rows, choose a different scenario. Matching CSV/JSON pairs
+   contain identical records, so reimporting the other format should yield zero new records.
+7. For a clean comparison, filter to Waterloo if available, or use an isolated demo workspace.
+   Dashboard totals can include existing records; do not delete other users' records.
+
+WHAT EACH SCENARIO SHOWS
+01 — Balanced: most notices have a recorded clear status; some active or unknown.
+02 — Localized main repair: simulated pressure-loss/repair cluster; compare neighbourhood and type.
+03 — Missing information: blank sources, dates and unknown types/statuses.
+04 — Historical archive: stale active AND clear records, not current conditions.
+05 — Community action: specific reasons a fictional resident might request clarification.
+06 — Threshold boundaries: 0, 7, 14, 29, 30, 31, 60, and 90 days since update.
+07 — Conflicting details: active with type None, an intentional information inconsistency.
+08 — Format compatibility: mixed capitalization/separators and quoted/multiline CSV notes.
+09 — Citywide bulk: 36 fictional entries distributed over real neighbourhood names.
+
+EXPECTED RESULTS — EACH DATASET ALONE
+Reference date: 2026-11-29; default freshness threshold: 30 days (strictly greater than).
+Counts can change with the current date/threshold. Flags can overlap.
+
+Dataset                       | Rows | Active | Clear | Unknown | Outdated | No source | No update | Missing details | Conflict | Follow-up
+-------------------------------------------------------------------------------------------------------------------------------------------
+01_waterloo_balanced_baseline | 10   | 3      | 6     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+02_localized_main_repair      | 8    | 3      | 4     | 1       | 0        | 0         | 1         | 1               | 0        | 4        
+03_missing_and_unknown        | 8    | 2      | 3     | 3       | 1        | 4         | 2         | 4               | 0        | 7        
+04_historical_archive         | 8    | 2      | 5     | 1       | 7        | 1         | 0         | 1               | 0        | 7        
+05_community_action_cases     | 8    | 4      | 2     | 2       | 1        | 1         | 1         | 2               | 0        | 7        
+06_freshness_thresholds       | 8    | 0      | 8     | 0       | 3        | 0         | 0         | 0               | 0        | 3        
+07_conflicting_record_details | 6    | 4      | 1     | 1       | 1        | 1         | 0         | 1               | 2        | 5        
+08_format_compatibility       | 6    | 3      | 2     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+09_waterloo_citywide_bulk_36  | 36   | 6      | 26    | 4       | 7        | 5         | 3         | 4               | 0        | 17       
+ALL NINE                      | 98   | 27     | 57    | 14      | 20       | 14        | 7         | 15              | 2        | 58       
+
+TRY THIS FOR SDG 6.b
+Import 05_community_action_cases.json. Open SAMPLE-536 (MacGregor Albert):
+unknown status/type and missing source. Submit a fictional source-verification or
+clarification request. Open Community Action Centre, record a simulated operator
+response and retrieve the saved result. Alternatively, open SAMPLE-538 (Mary Allen)
+to request an update on stale information, or SAMPLE-542 (Westvale) to inspect the
+rare hypothetical Do Not Use scenario and request confirmation of its scope.
+Uploading records does NOT create community requests or notify real authorities.
+These workflows demonstrate participation, not official indicator 6.b.1 attainment.
+
+OPTIONAL TESTS
+02_OPTIONAL_DUPLICATE_TEST: 4 valid rows, 3 new, 1 exact repeat, 2 potential duplicates
+when imported for the first time; retained records share an ID or location/type/date.
+03_OPTIONAL_FAILURE_TESTS: each of the three files is intentionally invalid and should
+be rejected. Do not bypass validation.
+
+LOCAL CONTEXT (REAL BACKGROUND, NOT SOURCES FOR FICTIONAL ADVISORIES)
+- Region of Waterloo drinking water supply: municipal sources include groundwater
+  and the Grand River. https://www.regionofwaterloo.ca/programs-and-services/water-and-wastewater/drinking-water-supply/
+- City of Waterloo water issue reporting: residents can report water concerns and
+  check official notices. https://www.waterloo.ca/water-utilities/water-quality/check-an-issue-with-your-water/
+- City of Waterloo neighbourhoods: real local neighbourhood/association names.
+  https://www.waterloo.ca/community-support/neighbourhoods/connect-with-your-neighbourhood/find-your-neighbourhood/
+- Groundwater hardness, service disruptions and water capacity are not themselves
+  proof of unsafe water. The rare hypothetical do-not-drink/do-not-use entries are
+  deliberately included to test the software, not because they occurred in Waterloo.
+
+VERIFICATION
+All 13 JSON/CSV pairs were tested with the actual validateDataset function and Zod
+from New_HydroLoo(6).zip, producing identical results between formats. Expected
+analytics were calculated with analyzeAdvisories. The duplicateReview function
+confirmed no collisions with valid records in the supplied feed_in_data.zip or
+among the nine new valid datasets. No live database writes were performed.

@@ -1,0 +1,107 @@
+HYDROLOO — TEGUCIGALPA, HONDURAS FICTIONAL TEST DATA
+==================================================
+All events, notices, dates, agency labels and statements in these files are fictional.
+Real place names provide context only; fictional blocks are not actual hydraulic zones.
+Never treat these records as a current advisory, official schedule or water safety assessment.
+
+QUICK START
+1. Extract this ZIP directly into feed_in_data, alongside the existing Waterloo folders.
+   Keep the Waterloo START_HERE.txt unchanged; this guide is START_HERE_tegucigalpa.txt.
+   Detailed expected results: EXPECTED_RESULTS_tegucigalpa.json.txt.
+2. Open https://hydroloo.pages.dev/app/advisories.
+3. Upload ONE JSON or CSV file from 01_READY_TO_IMPORT_tegucigalpa. Start with 01_tegucigalpa_balanced_baseline.json.
+4. Review the preview, tick the confirmation box and confirm import.
+5. Inspect Analysis Results, Advisory Types, and the table; click a record ID for details.
+6. Filter by municipality Distrito Central (the city of Tegucigalpa is identified in every location).
+7. Try a different dataset to add new records. The matching CSV and JSON have identical contents.
+8. Use an isolated demo workspace or only remove your own disposable test records.
+
+GEOGRAPHY AND SCHEMA
+Tegucigalpa is part of the municipality Distrito Central, in the department of Francisco Morazán, Honduras.
+The existing Hydroloo schema has a province field, which stores the equivalent first-level
+administrative division here (Francisco Morazán). No extra country field is added because
+the importer is strict. Every location_name explicitly starts with Tegucigalpa.
+The English status/type values match the current app; several notes include Spanish text
+to test UTF-8, accents and quoted/multiline CSV handling.
+
+SCENARIOS
+01 Balanced baseline: routine closure records plus supply and information concerns.
+02 Distribution turns: hypothetical missed/delayed deliveries and changed schedule information.
+03 Missing information: blank sources, dates and unknown status/type.
+04 Historical archive: old active AND clear records; neither proves current conditions.
+05 Community action: different reasons to request information and operator responses.
+06 Freshness thresholds: updates aged 0, 7, 14, 29, 30, 31, 60 and 90 days.
+07 Conflicting details: intentionally inconsistent active/None combinations.
+08 Format compatibility: mixed case, spaces, underscores, hyphens and multiline CSV.
+09 Citywide bulk: 36 fictional records across neighbourhoods.
+10 Tanker/community supply: hypothetical supplementary delivery, communication and follow-up.
+11 Rain and pipe repair: hypothetical interruptions, repair closure and rare precautionary notices.
+
+IMPORTANT INTERPRETATION
+'Other' is used for distribution schedule and service interruption notices. These are not
+automatically public-health advisories. 'Clear' only means a fictional notice is recorded
+as closed or absent. It does not mean continuous water service or safe drinking water.
+Boil Water, Do Not Drink and Do Not Use cases are rare hypothetical software test scenarios,
+not documented official notices. Counts are intentionally varied and not incidence estimates.
+
+EXPECTED ANALYSIS — EACH DATASET ALONE
+Reference: 2026-11-29; freshness threshold: strictly more than 30 days.
+Flag counts overlap, and your dashboard may include previously imported records.
+
+Dataset                                    | Rows | Active | Clear | Unknown | Outdated | No source | No update | Missing details | Conflict | Follow-up
+01_tegucigalpa_balanced_baseline           | 10   | 3      | 6     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+02_tegucigalpa_distribution_turns          | 8    | 4      | 3     | 1       | 0        | 1         | 1         | 1               | 0        | 5        
+03_tegucigalpa_missing_information         | 8    | 2      | 3     | 3       | 1        | 4         | 2         | 4               | 0        | 7        
+04_tegucigalpa_historical_archive          | 8    | 2      | 5     | 1       | 7        | 1         | 0         | 1               | 0        | 7        
+05_tegucigalpa_community_action_cases      | 8    | 4      | 2     | 2       | 1        | 1         | 1         | 2               | 0        | 7        
+06_tegucigalpa_freshness_thresholds        | 8    | 0      | 8     | 0       | 3        | 0         | 0         | 0               | 0        | 3        
+07_tegucigalpa_conflicting_details         | 6    | 4      | 1     | 1       | 1        | 1         | 0         | 1               | 2        | 5        
+08_tegucigalpa_format_compatibility        | 6    | 3      | 2     | 1       | 0        | 1         | 0         | 1               | 0        | 4        
+09_tegucigalpa_citywide_bulk_36            | 36   | 11     | 18    | 7       | 7        | 5         | 3         | 7               | 0        | 22       
+10_tegucigalpa_tanker_and_community_supply | 8    | 3      | 3     | 2       | 1        | 1         | 1         | 1               | 0        | 6        
+11_tegucigalpa_rain_and_pipe_repair        | 8    | 4      | 3     | 1       | 1        | 1         | 1         | 1               | 0        | 6        
+ALL ELEVEN                                 | 114  | 40     | 54    | 20      | 22       | 17        | 9         | 20              | 2        | 76       
+
+SDG 6.b DEMONSTRATION
+Import 05_tegucigalpa_community_action_cases.json.
+- SAMPLE-735: missed distribution turn; request a confirmed schedule.
+- SAMPLE-736: unknown status and source; submit a source-verification request.
+- SAMPLE-738: missing update date; ask for dated information.
+- SAMPLE-739: stale closure record; request a current update.
+Then open Community Action Centre, record a clearly simulated operator response and retrieve
+the saved result. Importing alone does not submit requests or contact real authorities.
+The workflow supports community participation, not proof of official indicator 6.b.1 achievement.
+
+OPTIONAL TESTS
+02_OPTIONAL_DUPLICATE_TEST_tegucigalpa: 4 valid rows; 3 new, 1 exact repeat and 2 potential duplicates
+when imported into a workspace without these records.
+03_OPTIONAL_FAILURE_TESTS_tegucigalpa: each of the three files is intentionally invalid and should be rejected.
+Do not bypass validation.
+
+REAL BACKGROUND — NOT SOURCES FOR FICTIONAL NOTICES
+- AMDC and UMAPS contingency plan (2026): water distribution by cistern trucks, prioritization
+  and service communication during scarcity:
+  https://amdc.hn/amdc-y-umaps-implementan-plan-de-contingencia-para-fortalecer-el-abastecimiento-de-agua-potable-en-el-distrito-central/
+- AMDC community requests and tanker deliveries (2026): requests are received and evaluated
+  to determine scheduling and priority:
+  https://amdc.hn/la-alcaldia-fortalece-abastecimiento-de-agua-potable-en-la-colonia-nueva-capital-ante-emergencia-hidrica/
+- Honduras Diario Nacional (2026-10-19): supply rotations vary by hydraulic sector and
+  reservoir conditions; consult official channels for actual schedules:
+  https://dnh.gob.hn/diario/alivio-para-la-capital-umaps-reduce-el-racionamiento-de-agua-a-9-dias
+- El Heraldo (2026-10): example of distinct distribution schedules for Hato de Enmedio
+  and Villa Nueva:
+  https://www.elheraldo.hn/tegucigalpa/cada-cuantos-dias-llegara-agua-colonia-revision-calendario-umaps-tegucigalpa-EK32389926
+- Honduran government Distrito Central profile: Tegucigalpa and Comayagüela form the municipality:
+  https://odh.sedh.gob.hn/category/view/293/distrito-central
+- Historical local neighbourhood names appear in the May 2024 UMAPS schedule:
+  https://www.oncenoticias.hn/wp-content/uploads/2024/05/HORARIOS-AGUA-POTABLE-MAYO-2024-dias-fijos.pdf
+The source dates are context only. No actual schedule, water quality measurement, real incident,
+or actual municipal response has been imported.
+
+VERIFICATION
+All 15 JSON/CSV pairs passed equivalent-format checks against validateDataset from
+New_HydroLoo(6).zip using its bundled Zod package. All 11 valid datasets passed;
+all 3 intentionally invalid datasets were rejected. duplicateReview verified no
+collisions against valid records in the supplied feed_in_data(1).zip or across
+the 11 normal datasets. Expected results were computed using analyzeAdvisories.
+No live database writes were performed.

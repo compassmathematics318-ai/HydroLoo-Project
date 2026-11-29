@@ -1,0 +1,15 @@
+[
+  {
+    "record_id": "SAMPLE-007",
+    "location_name": "South Barrie",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "active",
+    "advisory_type": "boil_water",
+    "date_issued": "2026-11-20",
+    "date_last_updated": "2026-11-21",
+    "source_agency": "Fictional Demo Agency",
+    "notes": "Fictional advisory for testing the Hydroloo importer.",
+    "is_sample": true
+  }
+]

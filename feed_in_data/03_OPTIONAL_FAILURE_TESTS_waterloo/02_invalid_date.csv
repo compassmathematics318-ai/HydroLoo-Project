@@ -1,0 +1,2 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-602,Westvale - Fictional Validation Test Block B,Waterloo,Ontario,Westvale,Clear,None,2026-11-23,2026-11-31,Fictional Waterloo Demo Distribution Desk,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Fictional negative validation test.,Sample

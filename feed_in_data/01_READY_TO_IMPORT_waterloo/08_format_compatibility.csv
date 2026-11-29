@@ -1,0 +1,8 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-557,Vista Hills - Fictional Format Block A,Waterloo,Ontario,Vista Hills, ACTIVE ,Boil-Water,2026-11-23,2026-11-26,Fictional Waterloo Demo Distribution Desk,"FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Fictional note with quoted text: ""Please clarify the date,"" says a simulated participant.",Sample
+SAMPLE-558,Mary Allen - Fictional Format Block A,Waterloo,Ontario,Mary Allen,cLeAr,none,2026-11-22,2026-11-25,Fictional Waterloo Demo Distribution Desk,"FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Fictional multiline test.
+Second line: recorded closure.", sample 
+SAMPLE-559,Eastbridge - Fictional Format Block A,Waterloo,Ontario,Eastbridge,unknown,,2026-11-21,2026-11-24,,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. No source listed in the fictional log.,TRUE
+SAMPLE-560,Westvale - Fictional Format Block A,Waterloo,Ontario,Westvale,active,DO_NOT_DRINK,2026-11-24,2026-11-27,Fictional Waterloo Demo Distribution Desk,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Hypothetical site-specific type uses underscores.,true
+SAMPLE-561,Lakeshore North - Fictional Format Block A,Waterloo,Ontario,Lakeshore North,Clear,NONE,2026-11-25,2026-11-28,Fictional Waterloo Demo Distribution Desk,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Uppercase type normalization test.,SAMPLE
+SAMPLE-562,Laurelwood - Fictional Format Block A,Waterloo,Ontario,Laurelwood,Active,do-not-use,2026-11-18,2026-11-21,Fictional Waterloo Demo Distribution Desk,FICTIONAL DEMO ONLY - NOT A REAL WATER ADVISORY. Rare hypothetical site-specific test; uses hyphenated type.,True
