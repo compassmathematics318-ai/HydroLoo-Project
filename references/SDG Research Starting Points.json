@@ -1,0 +1,300 @@
+{
+  "project": "HydroLoo",
+  "document_type": "research_starting_points",
+  "as_of": "2026-11-29",
+  "schema_version": "1.0",
+  "note": "Team-authored reconstruction from supplied screenshot and references; not organizer-issued schema. Evidence only, not fictional app feed-in data.",
+  "primary_sdg": {
+    "number": 6,
+    "name": "Clean Water and Sanitation",
+    "target": "6.b",
+    "wording": "Support and strengthen the participation of local communities in improving water and sanitation management.",
+    "indicator": "6.b.1",
+    "sources": [
+      "E6",
+      "E7"
+    ]
+  },
+  "localities": [
+    {
+      "country": "Canada",
+      "locality": "Waterloo, Ontario",
+      "languages": [
+        "en"
+      ],
+      "timezone": "America/Toronto",
+      "currency": "CAD",
+      "source_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "S1"
+      ]
+    },
+    {
+      "country": "Honduras",
+      "locality": "Tegucigalpa, Distrito Central",
+      "languages": [
+        "es"
+      ],
+      "timezone": "America/Tegucigalpa",
+      "currency": "HNL",
+      "source_ids": [
+        "E5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "E1",
+      "title": "2024 Asset Management Report Card: Water Distribution",
+      "publisher": "City of Waterloo",
+      "publication_date": "2024",
+      "place": "Waterloo, Ontario, Canada",
+      "url": "https://www.waterloo.ca/en/government/resources/Documents/Asset-Management-Cards-2024/WaterDistribution_2024AssetMgmt_ReportCard_8.5x11_AODA-compliant.pdf",
+      "accessed_on": "2026-11-29",
+      "locator": "Indexed extract, p. 2",
+      "method": "Inventory, age, observed condition and historical asset knowledge; modeled deterioration.",
+      "findings": "442 km of mains; 2,606 hydrants; about 88% of distribution assets rated fair or better.",
+      "limitations": "Original URL returns 404; figures verified only from the indexed extract, not the full PDF. Not a measure of household water safety or participation.",
+      "access_status": "indexed extract only; direct URL unavailable",
+      "classification": "official evidence",
+      "metrics": [
+        {
+          "metric": "watermain_length",
+          "value": 442,
+          "unit": "km"
+        },
+        {
+          "metric": "hydrants",
+          "value": 2606,
+          "unit": "count"
+        },
+        {
+          "metric": "fair_or_better_asset_performance",
+          "value": 88,
+          "unit": "percent",
+          "approximate": true
+        }
+      ],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E2",
+      "title": "Asset management",
+      "publisher": "City of Waterloo",
+      "publication_date": null,
+      "place": "Waterloo, Ontario, Canada",
+      "url": "https://www.waterloo.ca/council-and-city-administration/budget-and-financial-reports/asset-management",
+      "accessed_on": "2026-11-29",
+      "locator": "Water distribution; Asset management approach",
+      "method": "Municipal asset inventory, condition evaluation, financial forecasts and decision-support planning.",
+      "findings": "The water network is rated good, with fair performance projected in 25 years. The city prioritizes rehabilitation and replacement using asset information.",
+      "limitations": "Forecasts depend on assumptions and investment. The live page is updated; figures are not necessarily 2024 values. Does not assess resident demand for HydroLoo.",
+      "access_status": "verified direct",
+      "classification": "official evidence",
+      "metrics": [],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E3",
+      "title": "Drinking water quality",
+      "publisher": "City of Waterloo",
+      "publication_date": null,
+      "place": "Waterloo, Ontario, Canada",
+      "url": "https://www.waterloo.ca/water-utilities/water-quality/drinking-water-quality/",
+      "accessed_on": "2026-11-29",
+      "locator": "How we manage water quality; Check a water issue; Annual water quality reports",
+      "method": "Municipal regulatory reporting and operational guidance.",
+      "findings": "The Region treats and tests water; the City maintains distribution. The City reports 100% compliance for 2024 and provides issue guidance, alerts and eligible lead testing.",
+      "limitations": "Compliance rating is a municipal annual measure, not a guarantee for every tap or a substitute for testing. Existing alerts already address some proposed app functions.",
+      "access_status": "verified direct",
+      "classification": "official evidence",
+      "metrics": [
+        {
+          "metric": "reported_compliance_rating",
+          "value": 100,
+          "unit": "percent",
+          "period": "2024"
+        }
+      ],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E4",
+      "title": "Water and wastewater reports and plans",
+      "publisher": "Region of Waterloo",
+      "publication_date": null,
+      "place": "Waterloo Region, Ontario, Canada",
+      "url": "https://www.regionofwaterloo.ca/programs-and-services/water-and-wastewater/reports-and-plans/",
+      "accessed_on": "2026-11-29",
+      "locator": "Reports; Water Quality Reports; Water Summary Reports",
+      "method": "Publication index for recurring monitoring, water quality and planning reports.",
+      "findings": "The Region publishes water quality and water/wastewater monitoring reports annually; it also lists groundwater monitoring and source protection resources.",
+      "limitations": "Index establishes availability of reports, not individual measurements. Underlying reports require separate review.",
+      "access_status": "verified direct",
+      "classification": "official evidence",
+      "metrics": [],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E5",
+      "title": "Tegucigalpa Water Supply Strengthening Project (P170469), PAD3300",
+      "publisher": "World Bank / International Development Association",
+      "publication_date": "2019-05-30",
+      "place": "Tegucigalpa, Honduras",
+      "url": "https://documents1.worldbank.org/curated/en/107461561946479829/pdf/Honduras-Tegucigalpa-Water-Supply-Strengthening-Project.pdf",
+      "accessed_on": "2026-11-29",
+      "locator": "Printed pp. 14, 17; paragraphs 5–8 and 19–23",
+      "method": "Project appraisal drawing on sector assessments, historical data and engineering estimates.",
+      "findings": "Historical appraisal: 70% piped water access, 50% sewerage access; average household supply twice weekly for 2–4 hours per supply day. Estimated demand 3.5 m³/s versus 2.0 m³/s production capacity across three main treatment plants (1.67 in dry season). Lower-income households were especially vulnerable.",
+      "limitations": "2019 appraisal, not a 2026 measurement or evaluation of completed interventions. Neighborhood schedules vary; no direct team interviews. Local gender-impact survey gaps noted.",
+      "access_status": "verified direct",
+      "classification": "historical evidence",
+      "metrics": [
+        {
+          "metric": "piped_water_access",
+          "value": 70,
+          "unit": "percent of population"
+        },
+        {
+          "metric": "sewerage_access",
+          "value": 50,
+          "unit": "percent of population"
+        },
+        {
+          "metric": "average_supply_frequency",
+          "value": 2,
+          "unit": "days per week"
+        },
+        {
+          "metric": "average_supply_duration",
+          "min": 2,
+          "max": 4,
+          "unit": "hours per supply day"
+        },
+        {
+          "metric": "estimated_demand",
+          "value": 3.5,
+          "unit": "m3/s"
+        },
+        {
+          "metric": "three_main_plants_capacity",
+          "value": 2,
+          "unit": "m3/s"
+        },
+        {
+          "metric": "three_main_plants_dry_season_capacity",
+          "value": 1.67,
+          "unit": "m3/s"
+        }
+      ],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E6",
+      "title": "Sustainable Development Goal 6",
+      "publisher": "United Nations DESA",
+      "publication_date": null,
+      "place": "Global",
+      "url": "https://sdgs.un.org/goals/goal6",
+      "accessed_on": "2026-11-29",
+      "locator": "Targets and Indicators: 6.b",
+      "method": "Official international policy framework.",
+      "findings": "Target 6.b: Support and strengthen the participation of local communities in improving water and sanitation management.",
+      "limitations": "Target is a policy objective, not evidence of local demand for the app.",
+      "access_status": "verified direct",
+      "classification": "official policy",
+      "metrics": [],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "E7",
+      "title": "SDG Indicators: Metadata repository, Goal 6 / Target 6.b",
+      "publisher": "United Nations Statistics Division",
+      "publication_date": null,
+      "place": "Global",
+      "url": "https://unstats.un.org/sdgs/metadata/?Goal=6&Target=6.b",
+      "accessed_on": "2026-11-29",
+      "locator": "Goal 6, Target 6.b, Indicator 6.b.1",
+      "method": "Official indicator repository and metadata review process.",
+      "findings": "Indicator 6.b.1 measures the share of local administrative units with established, functioning community-participation policies and procedures for water and sanitation management.",
+      "limitations": "A prototype request count is not the official indicator; formal policy and operational evidence is needed. Repository entry reviewed, not the full indicator methodology attachment.",
+      "access_status": "verified direct",
+      "classification": "official measurement framework",
+      "metrics": [],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": true
+    },
+    {
+      "id": "S1",
+      "title": "2026 Infrastructure Report Card: Water distribution",
+      "publisher": "City of Waterloo",
+      "publication_date": "2026",
+      "place": "Waterloo, Ontario, Canada",
+      "url": "https://www.waterloo.ca/media/vqtno5pl/water-distribution-infrastructure-report-card-2026.pdf",
+      "accessed_on": "2026-11-29",
+      "locator": "pp. 1–3; linked from E2",
+      "method": "Asset inventory and observed condition as of March 2026; deterioration and funding forecast.",
+      "findings": "442 km of pipe; 2,597 hydrants; about 91% of assets fair or better. Current condition good, projected fair over 25 years.",
+      "limitations": "Supplemental accessible report, not a replacement for the historical 2024 figures. Asset performance and drinking-water compliance are different measures.",
+      "access_status": "verified direct",
+      "classification": "official evidence",
+      "metrics": [
+        {
+          "metric": "watermain_length",
+          "value": 442,
+          "unit": "km"
+        },
+        {
+          "metric": "hydrants",
+          "value": 2597,
+          "unit": "count"
+        },
+        {
+          "metric": "fair_or_better_asset_performance",
+          "value": 91,
+          "unit": "percent",
+          "approximate": true
+        }
+      ],
+      "reuse": "Link and attribution only; reuse permissions not established by this review.",
+      "provided_by_team": false
+    }
+  ],
+  "assumptions": [
+    {
+      "hypothesis": "Consolidated notices help residents plan.",
+      "test_to_disconfirm": "Compare task completion and comprehension with existing public channels."
+    },
+    {
+      "hypothesis": "Residents will use a digital request workflow.",
+      "test_to_disconfirm": "Interview residents; test uptake, trust, accessibility and language barriers."
+    },
+    {
+      "hypothesis": "Structured reports help operators.",
+      "test_to_disconfirm": "Ask operators to triage identical cases with and without the prototype; measure time and usefulness."
+    },
+    {
+      "hypothesis": "A shared schema can support both cities.",
+      "test_to_disconfirm": "Test real, permissioned records and identify incompatible fields or missing data."
+    },
+    {
+      "hypothesis": "Status updates encourage meaningful participation.",
+      "test_to_disconfirm": "Pilot with community partners and assess follow-up and resolution, not just clicks."
+    },
+    {
+      "hypothesis": "An institution might pay to sustain the service.",
+      "test_to_disconfirm": "Interview potential purchasers and test budget, procurement and willingness to pay."
+    }
+  ],
+  "synthetic_demo_policy": "Research figures are contextual and dated; all generated records must be identified as fictional. Do not use them as safety guidance or live notices.",
+  "impact_limit": "Prototype metrics do not establish official indicator 6.b.1 or real-world water outcomes."
+}
