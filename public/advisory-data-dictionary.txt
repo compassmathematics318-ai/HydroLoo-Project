@@ -1,0 +1,15 @@
+Hydroloo advisory import format v2
+Original fictional input: feed_in_data/sample_water_advisories.json and .csv; source dictionary: feed_in_data/data_dictionary.md.
+JSON: array of objects. CSV: UTF-8 with unique headers, quoted fields supported.
+record_id: required nonblank string, max 160 characters; kept exactly (including leading zeros).
+location_name, municipality, province, neighbourhood, source_agency, notes: string or null, max 4000 characters.
+advisory_status: active, clear, unknown, or null. Case and surrounding whitespace are normalized. Recorded status never establishes current safety.
+advisory_type: boil_water, do_not_drink, do_not_use, none, other, unknown, or null. Case, spaces, hyphens and underscores are normalized (Boil Water becomes boil_water; Do Not Use becomes do_not_use).
+None means an explicit recorded absence of an advisory type. It is distinct from Unknown or missing information and never certifies safety. An active record with type none is retained and flagged for clarification.
+date_issued, date_last_updated: YYYY-MM-DD or null; real dates, no future dates, update cannot precede issue.
+is_sample: Boolean true/false, strings true/false, or the original dictionary marker Sample (true). String case and surrounding whitespace are ignored in both JSON and CSV. Other strings and numbers are rejected. Missing remains null, never false.
+All fields except record_id may be omitted, blank or null. Whitespace-only optional values become null. Nonblank narrative text and original record IDs are preserved. Unknown columns and invalid values still block import.
+Neighbourhood is optional; it is never inferred from location_name.
+Exact normalized record repeats are counted and skipped; changed records sharing an ID are retained as separate rows.
+Potential duplicates (same original ID or matching location, municipality, type and issue date) require preview acknowledgement.
+No imported source is independently verified. Maximum 2000 records / 5 MB per upload.

@@ -1,0 +1,7 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-241,Demo Birch Sector 01,Kitchener,Ontario,Demo Birch Sector 01,Active,None,2026-11-23,2026-11-26,Fictional Kitchener Water Information Desk,"FICTIONAL DEMO ONLY. Status says active, but no advisory type is recorded.",Sample
+SAMPLE-242,Demo Birch Sector 02,Kitchener,Ontario,Demo Birch Sector 02,Active,None,2026-10-10,2026-10-13,,"FICTIONAL DEMO ONLY. Conflicting type, old record and missing source.",Sample
+SAMPLE-243,Demo Birch Sector 03,Kitchener,Ontario,Demo Birch Sector 03,Active,Unknown,2026-11-24,2026-11-27,Fictional Kitchener Water Information Desk,"FICTIONAL DEMO ONLY. Type unknown, not a no-advisory statement.",Sample
+SAMPLE-244,Demo Birch Sector 04,Kitchener,Ontario,Demo Birch Sector 04,Unknown,None,2026-11-20,2026-11-23,Fictional Kitchener Water Information Desk,FICTIONAL DEMO ONLY. No known status despite none type.,Sample
+SAMPLE-245,Demo Birch Sector 05,Kitchener,Ontario,Demo Birch Sector 05,Active,Boil Water,2026-11-18,2026-11-21,Fictional Kitchener Water Information Desk,FICTIONAL DEMO ONLY. Consistent comparison record.,Sample
+SAMPLE-246,Demo Birch Sector 06,Kitchener,Ontario,Demo Birch Sector 06,Clear,None,2026-11-23,2026-11-26,Fictional Kitchener Water Information Desk,FICTIONAL DEMO ONLY. Consistent recorded closure.,Sample

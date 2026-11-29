@@ -1,7 +1,9 @@
-record_id,location_name,municipality,province,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
-SAMPLE-001,Central Barrie,Barrie,Ontario,Active,Boil Water,2026-11-15,2026-11-20,Simcoe Public Health,Sample only - fictional advisory for demo,Sample
-SAMPLE-002,North End,Barrie,Ontario,Clear,None,2026-11-10,2026-11-25,City of Barrie,Sample only - no current advisory,Sample
-SAMPLE-003,Riverside,Barrie,Ontario,Unknown,,,2026-11-18,,Sample only - status not available,Sample
-SAMPLE-004,Eastview,Barrie,Ontario,Active,Do Not Use,2025-06-01,2025-06-15,Ontario MECP,Sample only - outdated record (2025),Sample
-SAMPLE-005,Downtown,Barrie,Ontario,Clear,None,2026-11-22,2026-11-27,City of Barrie,Sample only - recent clear status,Sample
-SAMPLE-006,Westside,Barrie,Ontario,Active,Boil Water,2026-11-05,,Simcoe Public Health,Sample only - missing last updated date,Sample
+province,source_agency,notes,is_sample,record_id,location_name,municipality,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated
+"Ontario","Fictional Community Water Office","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-001","Cedar Hall","Demo Riverbend","North Quarter","active","boil_water","2026-11-01","2026-11-25"
+"Ontario","Fictional Community Water Office","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-002","Maple Centre","Demo Riverbend","Central","clear","boil_water","2026-10-01","2026-11-20"
+"Ontario","","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-003","Willow Park","Demo Lakeside","West Shore","unknown","unknown","2026-08-01","2026-08-15"
+"Ontario","Fictional Community Water Office","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-004","Birch School","Demo Lakeside","","active","do_not_drink","2026-11-10",""
+"Ontario","","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-005","Pine Commons","Demo Riverbend","South Quarter","","","",""
+"Ontario","Fictional Community Water Office","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-006","Elm Hall","Demo Hillcrest","Uplands","active","do_not_use","2026-09-01","2026-09-20"
+"Ontario","Fictional Community Water Office","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-007","Spruce Library","Demo Hillcrest","Central","clear","other","2026-07-01","2026-07-15"
+"Ontario","","Fictional hackathon sample. Not an actual advisory.","true","SAMPLE-008","","","","unknown","other","2026-11-01","2026-11-26"

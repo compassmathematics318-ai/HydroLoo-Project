@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.local/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.zip
+supabase/.temp/
+.wrangler/
+
+# Keep local environment variants and credentials out of source control.
+.env.*
+!.env.example
+*.pem
+*.key

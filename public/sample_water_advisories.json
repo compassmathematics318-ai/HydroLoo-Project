@@ -1,0 +1,80 @@
+[
+  {
+    "record_id": "SAMPLE-001",
+    "location_name": "Central Barrie",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Active",
+    "advisory_type": "Boil Water",
+    "date_issued": "2026-11-15",
+    "date_last_updated": "2026-11-20",
+    "source_agency": "Simcoe Public Health",
+    "notes": "Sample only - fictional advisory for demo",
+    "is_sample": "Sample"
+  },
+  {
+    "record_id": "SAMPLE-002",
+    "location_name": "North End",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Clear",
+    "advisory_type": "None",
+    "date_issued": "2026-11-10",
+    "date_last_updated": "2026-11-25",
+    "source_agency": "City of Barrie",
+    "notes": "Sample only - no current advisory",
+    "is_sample": "Sample"
+  },
+  {
+    "record_id": "SAMPLE-003",
+    "location_name": "Riverside",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Unknown",
+    "advisory_type": "",
+    "date_issued": "",
+    "date_last_updated": "2026-11-18",
+    "source_agency": "",
+    "notes": "Sample only - status not available",
+    "is_sample": "Sample"
+  },
+  {
+    "record_id": "SAMPLE-004",
+    "location_name": "Eastview",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Active",
+    "advisory_type": "Do Not Use",
+    "date_issued": "2025-06-01",
+    "date_last_updated": "2025-06-15",
+    "source_agency": "Ontario MECP",
+    "notes": "Sample only - outdated record (2025)",
+    "is_sample": "Sample"
+  },
+  {
+    "record_id": "SAMPLE-005",
+    "location_name": "Downtown",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Clear",
+    "advisory_type": "None",
+    "date_issued": "2026-11-22",
+    "date_last_updated": "2026-11-27",
+    "source_agency": "City of Barrie",
+    "notes": "Sample only - recent clear status",
+    "is_sample": "Sample"
+  },
+  {
+    "record_id": "SAMPLE-006",
+    "location_name": "Westside",
+    "municipality": "Barrie",
+    "province": "Ontario",
+    "advisory_status": "Active",
+    "advisory_type": "Boil Water",
+    "date_issued": "2026-11-05",
+    "date_last_updated": "",
+    "source_agency": "Simcoe Public Health",
+    "notes": "Sample only - missing last updated date",
+    "is_sample": "Sample"
+  }
+]

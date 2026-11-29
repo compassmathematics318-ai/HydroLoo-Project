@@ -1,0 +1,1 @@
+import fs from 'node:fs';const f='scripts/check-community-backend.mjs';let s=fs.readFileSync(f,'utf8').replace("select('id',{count:'exact',head:true})","select('id').limit(1)").replace('`OK ${r.count} rows`','`OK result=${JSON.stringify(r.data)}`');fs.writeFileSync(f,s);

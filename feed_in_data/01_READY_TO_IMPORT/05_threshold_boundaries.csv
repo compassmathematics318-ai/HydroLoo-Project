@@ -1,0 +1,9 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-233,Demo River Sector 01,Cambridge,Ontario,Demo River Sector 01,Clear,None,2026-11-26,2026-11-29,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 0 days before 2026-11-29.,Sample
+SAMPLE-234,Demo River Sector 02,Cambridge,Ontario,Demo River Sector 02,Clear,None,2026-11-25,2026-11-28,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 1 days before 2026-11-29.,Sample
+SAMPLE-235,Demo River Sector 03,Cambridge,Ontario,Demo River Sector 03,Clear,None,2026-11-19,2026-11-22,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 7 days before 2026-11-29.,Sample
+SAMPLE-236,Demo River Sector 04,Cambridge,Ontario,Demo River Sector 04,Clear,None,2026-10-28,2026-10-31,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 29 days before 2026-11-29.,Sample
+SAMPLE-237,Demo River Sector 05,Cambridge,Ontario,Demo River Sector 05,Clear,None,2026-10-27,2026-10-30,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 30 days before 2026-11-29.,Sample
+SAMPLE-238,Demo River Sector 06,Cambridge,Ontario,Demo River Sector 06,Clear,None,2026-10-26,2026-10-29,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 31 days before 2026-11-29.,Sample
+SAMPLE-239,Demo River Sector 07,Cambridge,Ontario,Demo River Sector 07,Clear,None,2026-09-27,2026-09-30,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 60 days before 2026-11-29.,Sample
+SAMPLE-240,Demo River Sector 08,Cambridge,Ontario,Demo River Sector 08,Clear,None,2026-08-28,2026-08-31,Fictional Cambridge Water Information Desk,FICTIONAL DEMO ONLY. Last updated exactly 90 days before 2026-11-29.,Sample

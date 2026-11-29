@@ -1,0 +1,9 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-209,Demo Cedar Sector 01,Waterloo,Ontario,Demo Cedar Sector 01,Active,Boil Water,2026-11-25,2026-11-28,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Fictional notice logged after maintenance.,Sample
+SAMPLE-210,Demo Cedar Sector 02,Waterloo,Ontario,Demo Cedar Sector 02,Active,Boil Water,2026-11-22,2026-11-25,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Resident requests update.,Sample
+SAMPLE-211,Demo Cedar Sector 03,Waterloo,Ontario,Demo Cedar Sector 03,Active,Do Not Drink,2026-11-24,2026-11-27,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Operator review requested.,Sample
+SAMPLE-212,Demo Cedar Sector 04,Waterloo,Ontario,Demo Cedar Sector 04,Active,Do Not Use,2026-11-21,2026-11-24,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Community requests clarification.,Sample
+SAMPLE-213,Demo Cedar Sector 05,Waterloo,Ontario,Demo Cedar Sector 05,Active,Other,2026-11-19,2026-11-22,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Notice category is listed as other.,Sample
+SAMPLE-214,Demo Cedar Sector 06,Waterloo,Ontario,Demo Cedar Sector 06,Active,Boil Water,2026-11-17,2026-11-20,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Awaiting simulated response.,Sample
+SAMPLE-215,Demo Cedar Sector 07,Waterloo,Ontario,Demo Cedar Sector 07,Active,Do Not Drink,2026-11-23,2026-11-26,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Source field present but not independently verified.,Sample
+SAMPLE-216,Demo Cedar Sector 08,Waterloo,Ontario,Demo Cedar Sector 08,Active,Boil Water,2026-11-26,2026-11-29,Fictional Waterloo Water Information Desk,FICTIONAL DEMO ONLY. Recorded update dated today.,Sample

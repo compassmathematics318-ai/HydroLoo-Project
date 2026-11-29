@@ -1,0 +1,68 @@
+HYDROLOO — FICTIONAL ADVISORY TEST PACK
+All records and sources are fictional. Real municipality names are for geographic grouping only.
+Do not use these files as public health advice or real water advisories.
+
+QUICK START
+1. Extract this ZIP.
+2. Open https://hydroloo.pages.dev/app/advisories (or http://localhost:4179/app/advisories).
+3. Open 01_READY_TO_IMPORT and pick ONE JSON or CSV file, preferably 01_balanced_baseline.json.
+4. Click Upload JSON or CSV, select the file, review the preview, tick the confirmation box, and click Confirm import.
+5. Scroll to Analysis results; click a record ID to inspect its flags and follow-up recommendations.
+6. To test CSV with fresh records, choose a DIFFERENT scenario from the one uploaded as JSON.
+7. To test re-import detection, upload the matching CSV after its JSON; 0 new is expected.
+
+Each JSON/CSV pair represents identical normalized records. The dashboard is cumulative and may include other visitors’ fictional records.
+The expected counts below are for each dataset alone, not the full shared workspace. Dates use 2026-11-29 and the default 30-day review threshold; results can change as the date advances.
+All valid sets have distinct IDs and locality/type/issue-date combinations, checked against the original six sample records and one another.
+
+RECOMMENDED DEMO SEQUENCE
+Start with 01, then 03 (stale records), 04 (missing information), 06 (contradictions), and 10 (community action). Use 11 to exercise charts at scale.
+For a community participation test, open a record from 10_community_action_cases and submit the suggested fictional request. In Community Action Centre, enable Simulated operator mode and record a response using the available workflow. The request is created separately; uploading data alone does not create requests or send anything to actual authorities.
+
+EXPECTED RESULTS BY SCENARIO (AS OF 2026-11-29; 30 DAYS)
+The fields below use the actual project analysis function. Each file pair was run through its actual TypeScript/Zod validator.
+
+File | Rows | Active | Clear | Unknown | Outdated | Missing source | Missing update | Missing details | Conflicting type | Follow-up
+------------------------------------------------------------------------------------------------------------------------
+01_balanced_baseline | 8 | 3 | 3 | 2 | 0 | 1 | 1 | 2 | 0 | 5
+02_recent_active_cluster | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8
+03_outdated_archive | 8 | 4 | 3 | 1 | 7 | 1 | 0 | 1 | 0 | 7
+04_missing_information | 8 | 3 | 2 | 3 | 1 | 5 | 3 | 4 | 0 | 7
+05_threshold_boundaries | 8 | 0 | 8 | 0 | 3 | 0 | 0 | 0 | 0 | 3
+06_record_conflicts | 6 | 4 | 1 | 1 | 1 | 1 | 0 | 1 | 2 | 5
+07_clear_status_comparison | 8 | 0 | 8 | 0 | 2 | 1 | 1 | 0 | 0 | 4
+08_multi_municipality | 18 | 6 | 6 | 6 | 6 | 6 | 0 | 6 | 0 | 12
+09_format_compatibility | 6 | 3 | 2 | 1 | 0 | 1 | 0 | 1 | 0 | 4
+10_community_action_cases | 6 | 4 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 6
+11_regional_bulk_60 | 60 | 31 | 20 | 9 | 16 | 9 | 2 | 9 | 0 | 48
+ALL 11 VALID SETS | 144 | 66 | 54 | 24 | 38 | 26 | 8 | 25 | 3 | 109
+PLUS ORIGINAL SIX | 150 | 69 | 56 | 25 | 39 | 27 | 9 | 26 | 3 | 113
+
+SCENARIO DETAILS
+01_balanced_baseline: Balanced statuses and advisory categories; fresh information with two deliberately incomplete records. IDs SAMPLE-201 through SAMPLE-208.
+02_recent_active_cluster: Concentrated recent active advisory records; compare types and follow-up workload. IDs SAMPLE-209 through SAMPLE-216.
+03_outdated_archive: Old advisory records including recorded clear statuses; test threshold sensitivity. IDs SAMPLE-217 through SAMPLE-224.
+04_missing_information: Missing dates, source, status and location details; multiple simultaneous flags. IDs SAMPLE-225 through SAMPLE-232.
+05_threshold_boundaries: Exact boundary tests at 1, 7, 29, 30, 31, 60 and 90 days; older means strictly greater than threshold. IDs SAMPLE-233 through SAMPLE-240.
+06_record_conflicts: Deliberate semantic contradictions that pass validation but should trigger conflicting_type flags. IDs SAMPLE-241 through SAMPLE-246.
+07_clear_status_comparison: Mostly clear records; demonstrates that some still need review due to age or attribution. IDs SAMPLE-247 through SAMPLE-254.
+08_multi_municipality: Geographic aggregation across six Ontario municipalities and repeated neighbourhood labels within each municipality. IDs SAMPLE-255 through SAMPLE-272.
+09_format_compatibility: Case, whitespace, hyphens, underscores, quoted commas and multiline notes; tests normalization and CSV escaping. IDs SAMPLE-273 through SAMPLE-278.
+10_community_action_cases: Specific, non-personal community follow-up scenarios for request submission and simulated responses. IDs SAMPLE-279 through SAMPLE-284.
+11_regional_bulk_60: 60 records across six municipalities; exercise charts, filtering, scrolling and multi-flag analytics. IDs SAMPLE-285 through SAMPLE-344.
+
+OPTIONAL DUPLICATE TEST (02_DUPLICATE_TESTS)
+On first use, expect 4 valid rows, 3 new rows, 1 exact repeat skipped and 2 potential duplicate IDs retained as distinct records. If already imported, all four may be skipped.
+
+OPTIONAL FAILURE TESTS (03_VALIDATION_FAILURES)
+These files are deliberately invalid. Each must be rejected; do not try to bypass the errors.
+01_invalid_status: Record 1, advisory_status: Invalid option: expected one of "active"|"clear"|"unknown"
+02_invalid_calendar_date: Record 1, date_last_updated: Expected a real YYYY-MM-DD date
+03_future_date: Record 1: dates cannot be in the future
+04_reversed_dates: Record 1, date_last_updated: Update date precedes issue date
+05_invalid_sample_marker: Record 1, is_sample: Invalid input: expected boolean, received string
+06_missing_record_id: Record 1, record_id: Too small: expected string to have >=1 characters
+07_invalid_advisory_type: Record 1, advisory_type: Invalid option: expected one of "boil_water"|"do_not_drink"|"do_not_use"|"none"|"other"|"unknown"
+
+VERIFICATION AND LIMITS
+Validation and expected analytics were run using src/lib/advisories.ts and Zod from New_HydroLoo(3).zip. Both formats produced identical normalized results for all 19 file pairs. No uploads or live database writes were performed. The hosted database must have the latest migrations, including support for advisory type none. The live shared workspace can contain existing records; your totals may differ.

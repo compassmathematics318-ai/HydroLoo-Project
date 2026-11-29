@@ -1,0 +1,9 @@
+record_id,location_name,municipality,province,neighbourhood,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-201,Demo Maple Sector 01,Barrie,Ontario,Demo Maple Sector 01,Active,Boil Water,2026-11-24,2026-11-27,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Resident seeks confirmation of the recorded notice.,Sample
+SAMPLE-202,Demo Maple Sector 02,Barrie,Ontario,Demo Maple Sector 02,Clear,None,2026-11-23,2026-11-26,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Recorded closure in the fictional notice log.,Sample
+SAMPLE-203,Demo Maple Sector 03,Barrie,Ontario,Demo Maple Sector 03,Unknown,Unknown,2026-11-18,2026-11-21,,FICTIONAL DEMO ONLY. Source reference is absent.,Sample
+SAMPLE-204,Demo Maple Sector 04,Barrie,Ontario,Demo Maple Sector 04,Active,Do Not Drink,2026-11-20,2026-11-23,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Request a current update from the demo operator.,Sample
+SAMPLE-205,Demo Maple Sector 05,Barrie,Ontario,Demo Maple Sector 05,Clear,None,2026-11-25,2026-11-28,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Recent recorded closure.,Sample
+SAMPLE-206,Demo Maple Sector 06,Barrie,Ontario,Demo Maple Sector 06,Active,Do Not Use,2026-11-17,2026-11-20,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Follow-up requested on the fictional notice.,Sample
+SAMPLE-207,Demo Maple Sector 07,Barrie,Ontario,Demo Maple Sector 07,Unknown,,2026-11-17,,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. No dated update received.,Sample
+SAMPLE-208,Demo Maple Sector 08,Barrie,Ontario,Demo Maple Sector 08,Clear,None,2026-11-22,2026-11-25,Fictional Barrie Water Information Desk,FICTIONAL DEMO ONLY. Recorded clear status; no safety claim.,Sample

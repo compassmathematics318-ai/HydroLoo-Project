@@ -1,0 +1,7 @@
+record_id,location_name,municipality,province,advisory_status,advisory_type,date_issued,date_last_updated,source_agency,notes,is_sample
+SAMPLE-001,Central Barrie,Barrie,Ontario,Active,Boil Water,2026-11-15,2026-11-20,Simcoe Public Health,Sample only - fictional advisory for demo,Sample
+SAMPLE-002,North End,Barrie,Ontario,Clear,None,2026-11-10,2026-11-25,City of Barrie,Sample only - no current advisory,Sample
+SAMPLE-003,Riverside,Barrie,Ontario,Unknown,,,2026-11-18,,Sample only - status not available,Sample
+SAMPLE-004,Eastview,Barrie,Ontario,Active,Do Not Use,2025-06-01,2025-06-15,Ontario MECP,Sample only - outdated record (2025),Sample
+SAMPLE-005,Downtown,Barrie,Ontario,Clear,None,2026-11-22,2026-11-27,City of Barrie,Sample only - recent clear status,Sample
+SAMPLE-006,Westside,Barrie,Ontario,Active,Boil Water,2026-11-05,,Simcoe Public Health,Sample only - missing last updated date,Sample
